@@ -32,6 +32,7 @@
       <th scope="col">Titulo</th>
       <th scope="col">Descripcion</th>
       <th scope="col">creacion</th>
+    <th scope="col">Acciones</th>
     </tr>
   </thead>
   <tbody>
@@ -41,6 +42,17 @@
       <td>{{$proyecto->nombre}}</td>
       <td>{{$proyecto->descripcion}}</td>
       <td>{{$proyecto->created_at}}</td>
+     <td>
+      <a href="{{ route('projects.edit', $proyecto->id) }}" class="btn btn-primary btn-sm">Editar</a>
+      <a href="{{ url('projects/' . $proyecto->id) }}" class="btn btn-danger btn-sm"
+         onclick="event.preventDefault(); document.getElementById('delete-form-{{$proyecto->id}}').submit();">
+        Eliminar
+      </a>
+      <form id="delete-form-{{$proyecto->id}}" action="{{ route('projects.destroy', $proyecto->id) }}" method="POST" style="display: none;">
+        @csrf
+        @method('DELETE')
+      </form>
+     </td>
     </tr>
     @endforeach
     
