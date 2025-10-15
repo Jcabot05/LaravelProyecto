@@ -4,62 +4,56 @@ namespace App\Http\Controllers;
 
 use App\Models\Proyectos;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
 
 class ProyectosController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        echo("hola que tal");
+        $proyectos = DB::table('proyectos')->get();
+    return view("projects.index", ['proyectos' => $proyectos]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
+
     public function create()
     {
-        //
+    return view("projects.index2");
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        Proyectos::create($request->all());
+        return redirect('projects/')
+            ->with('success', 'Proyecto creado satisfactoriamente');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Proyectos $proyectos)
+    public function show(Proyectos $proyecto)
     {
-        //
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Proyectos $proyectos)
+    public function edit($id)
     {
-        //
+           $proyecto = Proyectos::find($id);
+           return view("projects.edit", compact('proyecto'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Proyectos $proyectos)
+    public function update(Request $request, $id) 
     {
-        //
+        $proyecto=Proyectos::find($id);
+        $proyecto->update($request->all());
+            return redirect()->route('projects.index')
+                ->with('success', 'Proyecto actualizado satisfactoriamente');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Proyectos $proyectos)
+    public function destroy($id)
     {
-        //
+            $proyecto = Proyectos::find($id);
+            if (request()->isMethod('delete')) {
+                $proyecto->delete();
+                return redirect('projects')
+                    ->with('success', 'Proyecto eliminado satisfactoriamente');
+            }
+            return view('projects.delete', compact('proyecto'));
     }
 }
